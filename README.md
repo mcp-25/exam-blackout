@@ -118,6 +118,18 @@ Edit only:
 
 Keep everything else unchanged: the serial reference `blackout.c`, `student.h`, `model.h`, `driver.h`, `rng.h`, `expf.h`, the drivers `blackout_ompmpi.c` and `blackout_cuda.cu`, the `Makefile`, `test_smoke.py` and `fixtures.json`. You must not modify the simulation model or alter the numerical results.
 
+## Rules and prohibited practices
+
+Your solution must compute the simulation itself, inside `student_blackout()`, using only the code you submit. In particular, the following is **not allowed** (the list is illustrative, not exhaustive):
+
+- Replacing or bypassing the program at runtime, or running any other program, from your code: calling `execve` or any other function of the `exec` family (`execv`, `execl`, `execvp`, `fexecve`, ...), `system`, `popen`, `posix_spawn`, `fork` followed by an exec, `MPI_Comm_spawn`, or similar, including launching the serial reference, a previously compiled binary, or a script.
+- Loading external code at runtime to do the work, other than the standard libraries linked through `student.mk` (for example, `dlopen` of a library that is not part of the build).
+- Hard-coding or caching results, reading the expected values from `fixtures.json` or any other file, or detecting the test inputs to return stored answers.
+- Modifying, replacing or shadowing the protected files or functions (the drivers, the timer, the output code, the headers, the Makefile or its required flags), for example from `student.mk`, with `#define`s or by redefining library functions.
+- Interfering with the time measurement, or reading and writing files other than the ones the program already uses.
+
+Submissions that do not follow these rules are not valid, whatever their results or performance.
+
 ## Build, run, and test
 
 Run these commands from this directory. You need a C compiler with OpenMP support, an MPI installation (`mpicc`, `mpirun`), `nvcc` for the CUDA version, Make, and Python 3 for the tests.
