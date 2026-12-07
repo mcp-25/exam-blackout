@@ -1,0 +1,20 @@
+# Compiled programs
+*.out
+*.o
+*.exe
+
+# Animation output and local results
+blackout_animation.txt
+blackout.mp4
+
+# Reference solutions (kept locally, never submitted)
+*solution.c
+*solution.cu
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+.history

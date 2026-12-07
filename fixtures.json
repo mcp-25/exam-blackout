@@ -1,0 +1,86 @@
+[
+  {
+    "name": "handout-example-60x60-C",
+    "full": false,
+    "args": "60 60 C 0 1440 1 5 0.77 0.05 0.1 0.3 0.1 6928461",
+    "expected": {
+      "minute_max_demand": 978,
+      "max_demand": 119722800,
+      "minute_max_demand_unsatisfied": 1078,
+      "max_demand_unsatisfied": 193648440,
+      "total_out": 171821631349047,
+      "total_unsatisfied": 20841249045793,
+      "histogram_sigma": 2547822.8385773697
+    }
+  },
+  {
+    "name": "rectangular-97x131-R",
+    "full": false,
+    "args": "97 131 R 300 2000 7 3 0.5 0.2 0.5 0.4 0.5 777",
+    "expected": {
+      "minute_max_demand": 1819,
+      "max_demand": 146528640,
+      "minute_max_demand_unsatisfied": 615,
+      "max_demand_unsatisfied": 442362043,
+      "total_out": 46976496205162,
+      "total_unsatisfied": 152518813116045,
+      "histogram_sigma": 763082.1529948888
+    }
+  },
+  {
+    "name": "cascades-64x64-R",
+    "full": false,
+    "args": "64 64 R 0 1440 1 5 0.3 0.1 1.5 0.5 0.9 42",
+    "expected": {
+      "minute_max_demand": 321,
+      "max_demand": 146397680,
+      "minute_max_demand_unsatisfied": 529,
+      "max_demand_unsatisfied": 832284150,
+      "total_out": 66377146778975,
+      "total_unsatisfied": 251928830289988,
+      "histogram_sigma": 1211580.5419815073
+    }
+  },
+  {
+    "name": "few-rows-3x200-R",
+    "full": false,
+    "args": "3 200 R 0 1440 4 3 0.6 0.1 0.7 0.3 0.5 11",
+    "expected": {
+      "minute_max_demand": 536,
+      "max_demand": 141475840,
+      "minute_max_demand_unsatisfied": 780,
+      "max_demand_unsatisfied": 342645237,
+      "total_out": 3948245936702,
+      "total_unsatisfied": 5917428056495,
+      "histogram_sigma": 62680.583410030566
+    }
+  },
+  {
+    "name": "medium-300x300-R",
+    "full": true,
+    "args": "300 300 R 0 1440 1 4 0.75 0.1 1.0 0.3 0.2 99",
+    "expected": {
+      "minute_max_demand": 1155,
+      "max_demand": 146578320,
+      "minute_max_demand_unsatisfied": 1030,
+      "max_demand_unsatisfied": 509478125,
+      "total_out": 3488727945416408,
+      "total_unsatisfied": 2422672169352705,
+      "histogram_sigma": 38681201.419096984
+    }
+  },
+  {
+    "name": "medium-500x400-C-step2",
+    "full": true,
+    "args": "500 400 C 0 2880 2 6 0.5 0.15 0.8 0.3 0.3 31337",
+    "expected": {
+      "minute_max_demand": 406,
+      "max_demand": 119996000,
+      "minute_max_demand_unsatisfied": 2118,
+      "max_demand_unsatisfied": 467630108,
+      "total_out": 3048811113166052,
+      "total_unsatisfied": 8746096402158258,
+      "histogram_sigma": 75582928.96231297
+    }
+  }
+]
