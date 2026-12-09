@@ -1,7 +1,5 @@
 # Power Grid Blackout Simulation
 
-**EduHPC'26 Blackout Assignment**
-
 Students are provided with a sequential code that simulates the operation of an electrical power grid composed of generation stations distributed over a two-dimensional mesh. Each cell of the grid represents a generation station with a given production capacity. At every simulation step, each station must satisfy an electrical demand that follows a simplified daily consumption cycle. In addition, random demand spikes may occur at individual stations, increasing their load.
 
 If the demand assigned to a station exceeds its production capacity, the station is disconnected for a recovery period to protect the equipment. The unsatisfied demand is then redistributed among neighbouring stations that remain active. This redistribution may overload additional stations, producing cascading failures that can propagate through the network. Stations whose recovery period has expired are automatically reconnected to the grid.
@@ -18,6 +16,8 @@ You must deliver **two parallel versions** of the simulation:
 2. a **CUDA** version, in `student_cuda.cu`.
 
 Both must produce exactly the same results as the serial reference `blackout.c`, which is the specification of the model.
+
+> **Exam rules.** Refer to the rules file published on Google Classroom for the full description of the exam rules, how the grade is computed, and everything else not covered in this document.
 
 ## The simulation model
 
@@ -91,6 +91,8 @@ The drivers (`blackout_ompmpi.c`, `blackout_cuda.cu`) read the arguments, call y
 
 The starting implementation in both files is the sequential code. You may add includes, helper functions and file-local declarations (and CUDA kernels), but keep the function signature unchanged.
 
+The protected header `model.h` provides the constants and the model functions `get_max_capacity()`, `daily_demand_factor()`, `histogram_bin()` and `station_overloaded()`, which can be used from host and device code. Everything that depends on how you organise the data (the histogram, the grid indexing, the shutdown of stations) is yours to write or change.
+
 ### OpenMP+MPI version
 
 - The driver calls `MPI_Init_thread` with `MPI_THREAD_FUNNELED`. **Every rank** calls `student_blackout()` with the same parameters; only the `result` of rank 0 is used.
@@ -123,7 +125,8 @@ Keep everything else unchanged: the serial reference `blackout.c`, `student.h`, 
 Your solution must compute the simulation itself, inside `student_blackout()`, using only the code you submit. In particular, the following is **not allowed** (the list is illustrative, not exhaustive):
 
 - Replacing or bypassing the program at runtime, or running any other program, from your code: calling `execve` or any other function of the `exec` family (`execv`, `execl`, `execvp`, `fexecve`, ...), `system`, `popen`, `posix_spawn`, `fork` followed by an exec, `MPI_Comm_spawn`, or similar, including launching the serial reference, a previously compiled binary, or a script.
-- Loading external code at runtime to do the work, other than the standard libraries linked through `student.mk` (for example, `dlopen` of a library that is not part of the build).
+- Using any library other than the standard ones: the C (and C++ for CUDA) standard library, MPI, the OpenMP runtime, and the CUDA runtime API with its built-in device functions. Third-party or vendor libraries (for example cuBLAS, cuSPARSE, cuRAND, cuFFT, Thrust, CUB, NCCL, BLAS or LAPACK libraries) must not be used, and `student.mk` must not link them.
+- Loading external code at runtime to do the work (for example, `dlopen` of a library that is not part of the build).
 - Hard-coding or caching results, reading the expected values from `fixtures.json` or any other file, or detecting the test inputs to return stored answers.
 - Modifying, replacing or shadowing the protected files or functions (the drivers, the timer, the output code, the headers, the Makefile or its required flags), for example from `student.mk`, with `#define`s or by redefining library functions.
 - Interfering with the time measurement, or reading and writing files other than the ones the program already uses.
@@ -159,10 +162,9 @@ Edit `student.mk` to customize compilation without changing the protected `Makef
 CFLAGS += -march=native
 CPPFLAGS += -DMY_OPTION=1
 NVCCFLAGS += -arch=sm_80
-# LDLIBS += -lmy_library
 ```
 
-Available settings are `CC`, `MPICC`, `NVCC`, `CPPFLAGS`, `CFLAGS`, `LDFLAGS`, `LDLIBS` and `NVCCFLAGS`. Use `+=` to extend defaults or `=` to replace them. The defaults are `CFLAGS = -O3 -Wall -pedantic` and `NVCCFLAGS = -O3`. The Makefile adds `-fopenmp` for the OpenMP+MPI version, and always appends the flags that keep the results bit-reproducible (`-ffp-contract=off -fno-fast-math` for C, `--fmad=false` for CUDA); they cannot be overridden from `student.mk`. Command-line assignments take precedence, for example `make CFLAGS="-O2 -Wall"`. Changes to `student.mk` automatically rebuild the programs. The grader uses your submitted `student.mk` settings too. Use the same optimization settings when comparing serial and parallel runtimes.
+Available settings are `CC`, `MPICC`, `NVCC`, `CPPFLAGS`, `CFLAGS`, `LDFLAGS`, `LDLIBS` and `NVCCFLAGS`. Use `+=` to extend defaults or `=` to replace them. The defaults are `CFLAGS = -O3 -Wall -pedantic` and `NVCCFLAGS = -O3`. The Makefile adds `-fopenmp` for the OpenMP+MPI version, and always appends the flags that keep the results bit-reproducible (`-ffp-contract=off -fno-fast-math` for C, `--fmad=false` for CUDA); they cannot be overridden from `student.mk`. Command-line assignments take precedence, for example `make CFLAGS="-O2 -Wall"`. Changes to `student.mk` automatically rebuild the programs. Only the standard libraries are allowed (see "Rules and prohibited practices"), so `LDFLAGS` and `LDLIBS` should not be used to link other libraries. The grader uses your submitted `student.mk` settings too. Use the same optimization settings when comparing serial and parallel runtimes.
 
 ## Debug and animation modes
 
@@ -177,3 +179,7 @@ python3 animation.py blackout_animation.txt
 ## Compilation
 
 To obtain meaningful performance measurements the programs are compiled with the highest optimization level (`-O3` by default). Implement optimizations that do not interfere with, and ideally complement, the compiler's own optimization mechanisms.
+
+---
+
+*This exercise is taken from the EduHPC 2026 Peachy Assignment "Power Grid Blackout Simulation", created for the Parallel Computing course (Degree in Computer Engineering, 2025/2026) by Arturo Gonzalez-Escribano and Diego García-Álvarez, Group GAMUVa / Group Trasgo, Universidad de Valladolid (Spain). It has been adapted here (separate OpenMP+MPI and CUDA exercises, a student interface, new output format and tests). The original work is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), and this adapted version is distributed under the same license.*

@@ -9,9 +9,10 @@
 #
 #   CFLAGS += -march=native
 #   CPPFLAGS += -DMY_OPTION=1
-#   LDFLAGS += -L/path/to/libraries
-#   LDLIBS += -lmy_library
 #   NVCCFLAGS += -arch=sm_80
+#
+# Only the standard libraries are allowed (C/C++ standard library, MPI, OpenMP,
+# CUDA runtime): do not link any other library through LDFLAGS or LDLIBS.
 #
 # Command-line assignments take precedence, e.g. make CFLAGS="-O2 -Wall".
 #
